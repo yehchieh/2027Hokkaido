@@ -179,6 +179,24 @@
   .progress-bar { height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
   .progress-fill { height: 100%; background: #22c55e; border-radius: 3px; transition: width 0.3s; }
 
+  /* Flight table */
+  .flight-info { margin-top: 10px; }
+  .flight-route {
+    background: var(--transport-bg); border-radius: 8px;
+    padding: 8px 12px; margin-bottom: 8px; font-size: 13px;
+  }
+  .flight-route strong { color: var(--transport); }
+  .flight-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px; }
+  .flight-table th {
+    background: #f3f4f6; color: var(--text2);
+    padding: 5px 8px; text-align: left; font-size: 11px; font-weight: 600;
+  }
+  .flight-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .flight-table tr:last-child td { border-bottom: none; }
+  .flight-person { font-weight: 600; color: var(--text); }
+  .flight-order { font-size: 11px; color: var(--accent); font-weight: 600; letter-spacing: 0.5px; }
+  .flight-tbd { color: var(--text2); font-style: italic; font-size: 11px; }
+
   /* Legend */
   .legend {
     display: flex; flex-wrap: wrap; gap: 8px;
@@ -250,7 +268,22 @@
         </div>
         <div class="tl-card-body">
           <span class="tag tag-transport">交通</span>
-          <p>抵達後先確認行李無誤，若有預訂 JR Pass 可在機場兌換。</p>
+          <div class="flight-info">
+            <div class="flight-route">
+              ✈️ <strong>BR166</strong>　TPE → CTS　06:15 → 11:00
+            </div>
+            <table class="flight-table">
+              <thead><tr><th>旅客</th><th>訂單編號</th></tr></thead>
+              <tbody>
+                <tr><td class="flight-person">CHIEH</td><td class="flight-order">FVKSHU</td></tr>
+                <tr><td class="flight-person">JP</td><td class="flight-tbd">待確認</td></tr>
+                <tr><td class="flight-person">大姐</td><td class="flight-tbd">待確認</td></tr>
+                <tr><td class="flight-person">頤頤</td><td class="flight-tbd">待確認</td></tr>
+                <tr><td class="flight-person">TZE</td><td class="flight-tbd">待確認</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:10px;">抵達後先確認行李無誤，若有預訂 JR Pass 可在機場兌換。</p>
           <p>往小樽可搭 JR 快速 Airport 線（約 70 分鐘）。</p>
         </div>
       </div>
@@ -1090,7 +1123,22 @@
         </div>
         <div class="tl-card-body">
           <span class="tag tag-transport">交通</span>
-          <p>北海道滑雪行程圓滿結束！帶著一箱滿滿的手信和美好回憶飛回台灣 🎿❄️</p>
+          <div class="flight-info">
+            <div class="flight-route">
+              ✈️ <strong>Scoot TR 893</strong>　CTS → TPE　18:40 → 22:20
+            </div>
+            <table class="flight-table">
+              <thead><tr><th>旅客</th><th>訂單編號</th></tr></thead>
+              <tbody>
+                <tr><td class="flight-person">CHIEH</td><td class="flight-order">CHL3JR</td></tr>
+                <tr><td class="flight-person">JP</td><td class="flight-order">同班機</td></tr>
+                <tr><td class="flight-person">大姐</td><td class="flight-order">同班機</td></tr>
+                <tr><td class="flight-person">頤頤</td><td class="flight-tbd">待確認</td></tr>
+                <tr><td class="flight-person">TZE</td><td class="flight-tbd">待確認</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:10px;">北海道滑雪行程圓滿結束！帶著一箱滿滿的手信和美好回憶飛回台灣 🎿❄️</p>
         </div>
       </div>
     </div>
