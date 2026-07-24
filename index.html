@@ -204,6 +204,48 @@
   }
   .legend-item { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text2); }
   .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* 複製行程按鈕 */
+  .day-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .action-btn {
+    flex: 1; padding: 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--card);
+    font-size: 14px; font-weight: 600; color: var(--text);
+    cursor: pointer; text-align: center;
+  }
+  .action-btn:active { background: var(--bg); }
+
+  /* 必去打卡清單 */
+  .checklist-panel {
+    margin: 0 16px 24px; background: var(--card);
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  .checklist-header {
+    padding: 14px 16px; font-weight: 600; font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+  }
+  .checklist-progress { font-size: 12px; color: var(--text2); font-weight: 400; }
+  .checklist-items { padding: 8px 0; display: none; }
+  .checklist-items.open { display: block; }
+  .cl-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; border-bottom: 1px solid var(--bg); cursor: pointer;
+  }
+  .cl-item:last-child { border-bottom: none; }
+  .cl-check {
+    width: 20px; height: 20px; border-radius: 4px; border: 2px solid var(--border);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .cl-check.done { background: var(--food); border-color: var(--food); }
+  .cl-check.done::after {
+    content: ''; width: 5px; height: 8px;
+    border: 2px solid white; border-top: none; border-left: none;
+    transform: rotate(45deg) translateY(-1px); display: block;
+  }
+  .cl-name { font-size: 13px; flex: 1; }
+  .cl-name.done { text-decoration: line-through; color: var(--text2); }
+  .cl-day { font-size: 11px; color: var(--text2); }
 </style>
 </head>
 <body>
@@ -371,6 +413,9 @@
     </div>
 
   </div>
+  <div class="day-actions">
+    <button class="action-btn" onclick="copyDay(0)"><span id="copy-d0">📋 複製行程</span></button>
+  </div>
 </div>
 
 <!-- ════════════════ D2–D5：滑雪日（共用模板） ════════════════ -->
@@ -463,6 +508,9 @@
     </div>
 
   </div>
+  <div class="day-actions">
+    <button class="action-btn" onclick="copyDay(1)"><span id="copy-d1">📋 複製行程</span></button>
+  </div>
 </div>
 
 <!-- D3: 3/7 -->
@@ -552,6 +600,9 @@
     </div>
 
   </div>
+  <div class="day-actions">
+    <button class="action-btn" onclick="copyDay(2)"><span id="copy-d2">📋 複製行程</span></button>
+  </div>
 </div>
 
 <!-- D4: 3/8 -->
@@ -639,6 +690,9 @@
       </div>
     </div>
 
+  </div>
+  <div class="day-actions">
+    <button class="action-btn" onclick="copyDay(3)"><span id="copy-d3">📋 複製行程</span></button>
   </div>
 </div>
 
@@ -728,6 +782,9 @@
       </div>
     </div>
 
+  </div>
+  <div class="day-actions">
+    <button class="action-btn" onclick="copyDay(4)"><span id="copy-d4">📋 複製行程</span></button>
   </div>
 </div>
 
@@ -840,6 +897,9 @@
     </div>
 
   </div>
+  <div class="day-actions">
+    <button class="action-btn" onclick="copyDay(5)"><span id="copy-d5">📋 複製行程</span></button>
+  </div>
 </div>
 
 <!-- ════════════════ D7：3/11 函館→札幌 ════════════════ -->
@@ -951,6 +1011,9 @@
     </div>
 
   </div>
+  <div class="day-actions">
+    <button class="action-btn" onclick="copyDay(6)"><span id="copy-d6">📋 複製行程</span></button>
+  </div>
 </div>
 
 <!-- ════════════════ D8：3/12 札幌 ════════════════ -->
@@ -1060,6 +1123,9 @@
     </div>
 
   </div>
+  <div class="day-actions">
+    <button class="action-btn" onclick="copyDay(7)"><span id="copy-d7">📋 複製行程</span></button>
+  </div>
 </div>
 
 <!-- ════════════════ D9：3/13 最終日 ════════════════ -->
@@ -1166,9 +1232,39 @@
     </div>
 
   </div>
+  <div class="day-actions">
+    <button class="action-btn" onclick="copyDay(8)"><span id="copy-d8">📋 複製行程</span></button>
+  </div>
 </div>
 
 </div><!-- /content -->
+
+<!-- 必去打卡清單 -->
+<div class="checklist-panel">
+  <div class="checklist-header" onclick="toggleChecklist()">
+    <span>📍 必去景點打卡清單</span>
+    <span class="checklist-progress" id="clProgress">0 / 16 完成</span>
+  </div>
+  <div class="checklist-items" id="clItems">
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">手稻神社</span><span class="cl-day">3/5</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">小樽運河</span><span class="cl-day">3/5</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">小樽壽司/海鮮丼</span><span class="cl-day">3/5</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">ANNUPURI 滑雪</span><span class="cl-day">3/6–3/9</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">二世谷雪中溫泉</span><span class="cl-day">3/6</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">高橋牧場 Milk Kobo</span><span class="cl-day">3/8</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">五稜郭夜間點燈</span><span class="cl-day">3/10</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">函館山夜景</span><span class="cl-day">3/10</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">函館朝市海鮮丼</span><span class="cl-day">3/11</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">元町洋館散步</span><span class="cl-day">3/11</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">札幌味噌拉麵</span><span class="cl-day">3/11</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">北海道神宮</span><span class="cl-day">3/12</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">大倉山跳台展望台</span><span class="cl-day">3/12</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">時計台 & 大通公園</span><span class="cl-day">3/12</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">成吉思汗烤羊肉</span><span class="cl-day">3/12</span></div>
+    <div class="cl-item" onclick="toggleCL(this)"><div class="cl-check"></div><span class="cl-name">白い恋人パーク</span><span class="cl-day">3/13</span></div>
+  </div>
+</div>
+
 
 <script>
 // ─── 照片：硬編碼 Wikimedia Commons CDN（無需 API）────
@@ -1310,6 +1406,123 @@ function init() {
   updateProgress();
 }
 init();
+// ─── 複製行程 ─────────────────────────────────────────
+const dayTexts = [
+  `📅 3/5（四）抵達 → 小樽 → 二世古
+✈ 長榮 BR166 TPE 06:15 → CTS 11:00
+
+上午 抵達新千歲機場・機場取租車 🚗
+上午 手稻神社（旅程祈福）
+中午 小樽運河散步
+午餐 小樽壽司/海鮮（壽司屋通り・三角市場）
+下午 自駕 → 俱知安（約 1 小時）
+🏠 俱知安 Airbnb（3/5–3/10）`,
+
+  `📅 3/6（五）ANNUPURI 熟悉雪場
+全天 ANNUPURI 自由滑雪・熟悉雪場狀況 🎿
+午餐 山上餐廳（拉麵・カレー・豚丼）
+傍晚 二世谷溫泉 ♨️
+🏠 俱知安 Airbnb`,
+
+  `📅 3/7（六）ANNUPURI 滑雪課
+09:00 ANNUPURI 滑雪課・教練指導 🎿
+午餐 俱知安市區探索
+傍晚 溫泉放鬆 ♨️
+🏠 俱知安 Airbnb`,
+
+  `📅 3/8（日）ANNUPURI 自由滑雪
+全天 ANNUPURI 滑雪・應用昨日課程 🎿
+下午 高橋牧場 Milk Kobo（牛奶甜點）
+傍晚 溫泉放鬆 ♨️
+🏠 俱知安 Airbnb`,
+
+  `📅 3/9（一）ANNUPURI 最後滑雪日
+全天 ANNUPURI 滑雪・盡情揮灑 🎿
+晚餐 俱知安市區晚餐（慶祝滑雪圓滿）
+傍晚 溫泉告別浴 ♨️
+🏠 俱知安 Airbnb（最後一夜・整理行李）`,
+
+  `📅 3/10（二）二世谷 → 函館
+上午 自駕 俱知安 → 函館（約 3.5–4 小時）🚗
+晚餐 函館海鮮（ラッキーピエロ・はこだて麦酒）
+傍晚 五稜郭夜間點燈 ⭐
+夜晚 函館山夜景（世界三大夜景）🌃
+🏨 Smile Hotel Premium 函館五稜郭（3/10–3/11）`,
+
+  `📅 3/11（三）函館 → 札幌
+早餐 函館朝市（海鮮丼・烏賊釣り体験）🐟
+上午 元町洋館散步
+下午 還車 🚗 → 特急北斗至札幌（約 3.5 小時）
+晚餐 札幌味噌拉麵（さっぽろ拉麵横丁）🍜
+🏨 Lamp Light Books Hotel 札幌（3/11–3/13）`,
+
+  `📅 3/12（四）札幌市區
+上午 北海道神宮（雪中參拜）⛩️
+上午 大倉山跳台滑雪展望台 🦅
+下午 時計台 & 大通公園 🕰️
+傍晚 狸小路 & 成吉思汗烤羊肉 🐑
+🏨 Lamp Light Books Hotel（連住第 2 晚）`,
+
+  `📅 3/13（五）最終日 → 飛機
+上午 住宿退房
+上午 白い恋人パーク 🍪
+下午 新千歲空港 購物 & 美食 🛒
+✈ 酷航 TR893 CTS 18:40 → TPE 22:20`,
+];
+
+function copyDay(idx) {
+  const label = document.getElementById('copy-d' + idx);
+  const done = () => {
+    label.textContent = '✅ 已複製！';
+    setTimeout(() => label.textContent = '📋 複製行程', 2000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(dayTexts[idx]).then(done).catch(() => fallbackCopy(idx, done));
+  } else {
+    fallbackCopy(idx, done);
+  }
+}
+function fallbackCopy(idx, done) {
+  const ta = document.createElement('textarea');
+  ta.value = dayTexts[idx];
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  done();
+}
+
+// ─── 必去打卡清單 ─────────────────────────────────────
+const CL_KEY = 'hokkaido2027_cl';
+function toggleChecklist() {
+  document.getElementById('clItems').classList.toggle('open');
+}
+function toggleCL(item) {
+  item.querySelector('.cl-check').classList.toggle('done');
+  item.querySelector('.cl-name').classList.toggle('done');
+  updateCLProgress();
+  saveCL();
+}
+function updateCLProgress() {
+  const total = document.querySelectorAll('.cl-item').length;
+  const done = document.querySelectorAll('.cl-check.done').length;
+  document.getElementById('clProgress').textContent = done + ' / ' + total + ' 完成';
+}
+function saveCL() {
+  const clDone = [...document.querySelectorAll('.cl-item')].map((el, i) => el.querySelector('.cl-check.done') ? i : -1).filter(i => i >= 0);
+  localStorage.setItem(CL_KEY, JSON.stringify(clDone));
+}
+(function restoreCL() {
+  const saved = JSON.parse(localStorage.getItem(CL_KEY) || '[]');
+  const items = document.querySelectorAll('.cl-item');
+  saved.forEach(i => {
+    if (items[i]) {
+      items[i].querySelector('.cl-check').classList.add('done');
+      items[i].querySelector('.cl-name').classList.add('done');
+    }
+  });
+  updateCLProgress();
+})();
 </script>
 </body>
 </html>
